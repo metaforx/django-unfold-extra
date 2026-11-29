@@ -296,14 +296,14 @@ wheels = [
 
 [[package]]
 name = "django-unfold"
-version = "0.104.1"
+version = "0.110.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/41/0685cfdad4cf77a571e48227c78a9b8ae6d15679c2e9c9e724142a26cc3a/django_unfold-0.104.1.tar.gz", hash = "sha256:13b52e8100f2d844568cf08a2057cacd3686bc1083e0e491d05fc688025c966f", size = 1126154, upload-time = "2026-08-12T07:43:46.027Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/a6/d5f7f3bcb0c9da5719dbf32d13a5d4877994975dffae4aeaa2bd7b2d823c/django_unfold-0.110.1.tar.gz", hash = "sha256:8274da7e3c92583c7f875b3ac3ceef0ed75346a1a28b03bede667aba3205e286", size = 1172856, upload-time = "2026-11-01T08:39:32.508Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/37/25/d9165c8b4e1deb37d0ac68bfe837c59a4ddb895f5df8b9c97b4bd433ab23/django_unfold-0.104.1-py3-none-any.whl", hash = "sha256:4eece526e1e80f5133632acae260cc53ab2f52020ff9f64bb98d9c9c738d9888", size = 1254159, upload-time = "2026-08-12T07:43:44.565Z" },
+    { url = "https://files.pythonhosted.org/packages/04/11/66c648c4252ccebbda446b516dcab5fa02328df231b1f5006954ed1af430/django_unfold-0.110.1-py3-none-any.whl", hash = "sha256:92b1bb09e56fcbc8535cef53d19579bd417483fdb8981ceac00de409e8cc5a98", size = 1302025, upload-time = "2026-11-01T08:39:31.147Z" },
 ]
 
 [[package]]
@@ -371,7 +371,7 @@ requires-dist = [
     { name = "django-mptt", marker = "extra == 'test'", specifier = ">=0.18" },
     { name = "django-parler", marker = "extra == 'parler'", specifier = "~=2.3" },
     { name = "django-parler", marker = "extra == 'test'", specifier = "~=2.3" },
-    { name = "django-unfold", specifier = ">=0.92,<0.105" },
+    { name = "django-unfold", specifier = ">=0.92,<0.111" },
     { name = "djangocms-link", marker = "extra == 'link'", specifier = ">=5.0" },
     { name = "djangocms-link", marker = "extra == 'test'", specifier = ">=5.0" },
     { name = "djangocms-versioning", marker = "extra == 'test'", specifier = ">=2.5.1" },

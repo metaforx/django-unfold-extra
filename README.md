@@ -380,6 +380,18 @@ INSTALLED_APPS = [
 ]
 ```
 
+Register the popup script so filer's picker widgets open their popup window on
+every change form. Unfold would otherwise load them in its in-page modal, which
+filer cannot report back from:
+
+```python
+UNFOLD = {
+    "SCRIPTS": [
+        lambda request: static("unfold_extra/filer/js/popup_links.js"),
+    ],
+}
+```
+
 ### django-parler Support
 
 - UnfoldTranslatableAdminMixin

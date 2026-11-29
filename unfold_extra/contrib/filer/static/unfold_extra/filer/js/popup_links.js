@@ -1,55 +1,70 @@
 /**
  * Unfold Extra - filer popup links
  *
- * filer's "New Folder" button calls showAddAnotherPopup() from an inline onclick,
- * so it never fires the `django:show-related` event a modal replacement listens
- * for. Restate it as an admin popup link and announce the click once; with
- * nothing listening, the fallback opens the same popup window as before.
+ * Opens filer's popup links (New Folder, file and folder widget lookups) as
+ * Django admin popup windows, ahead of Unfold's in-page related-object modal.
  */
 'use strict';
 
 (function () {
-    function handleClick(event) {
-        const link = event.currentTarget;
+    if (window.unfoldExtraFilerPopupLinks) return;
+    window.unfoldExtraFilerPopupLinks = true;
 
-        event.preventDefault();
+    const FILER_LINKS = [
+        'a[data-filer-popup]',
+        '.filer-widget a.related-lookup',
+        '.filer-dropzone-folder a.related-lookup',
+    ].join(', ');
 
-        // filer's base_site.html loads RelatedObjectLookups.js on top of the admin
-        // media, binding its delegated handler twice — two handlers, two popups.
-        event.stopPropagation();
-
+    /** Runs Django's own click handler for a popup link: announce the click, then open the window. */
+    function openPopup(link) {
+        const isLookup = link.classList.contains('related-lookup');
         const jQuery = typeof django !== 'undefined' && django.jQuery;
 
-        if (!jQuery) {
-            window.showAddAnotherPopup(link);
-            return;
+        if (jQuery) {
+            const name = isLookup ? 'django:lookup-related' : 'django:show-related';
+            const announce = jQuery.Event(name, { href: link.href });
+
+            jQuery(link).trigger(announce);
+            if (announce.isDefaultPrevented()) return;
         }
 
-        const showRelated = jQuery.Event('django:show-related', { href: link.href });
-
-        jQuery(link).trigger(showRelated);
-
-        if (!showRelated.isDefaultPrevented()) {
+        if (isLookup) {
+            window.showRelatedObjectLookupPopup(link);
+        } else {
             window.showRelatedObjectPopup(link);
         }
     }
 
-    function init() {
+    function handleClick(event) {
+        const link = event.target.closest && event.target.closest(FILER_LINKS);
+
+        if (!link || !link.href) return;
+
+        event.preventDefault();
+        // Also stops Django's delegated handler, which filer's base_site.html binds a second time.
+        event.stopPropagation();
+        openPopup(link);
+    }
+
+    /** Restates filer's inline-onclick "New Folder" button as an admin popup link. */
+    function restateInlineLinks() {
         document.querySelectorAll('a[onclick*="showAddAnotherPopup"]').forEach(function (link) {
             link.removeAttribute('onclick');
             link.classList.add('related-widget-wrapper-link');
             link.dataset.popup = 'yes';
+            link.dataset.filerPopup = '';
 
-            // Django and the modal name the popup after the link's id.
+            // Django names the popup window after the link's id.
             if (!link.id) link.id = 'add_folder';
-
-            link.addEventListener('click', handleClick);
         });
     }
 
+    window.addEventListener('click', handleClick, { capture: true });
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', restateInlineLinks);
     } else {
-        init();
+        restateInlineLinks();
     }
 })();

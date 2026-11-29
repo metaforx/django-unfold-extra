@@ -172,6 +172,7 @@ UNFOLD = {
     ],
     "SCRIPTS": [
         lambda request: static("unfold_extra/js/theme-sync.js"),
+        lambda request: static("unfold_extra/filer/js/popup_links.js"),
     ],
 }
 
