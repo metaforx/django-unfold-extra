@@ -9,6 +9,7 @@ from django.contrib.admin.widgets import (
     AdminTextInputWidget,
     RelatedFieldWidgetWrapper,
 )
+from djangocms_link.fields import LinkField
 from unfold import widgets as unfold_widgets
 from unfold.admin import StackedInline as UnfoldStackedInline, TabularInline as UnfoldTabularInline
 from unfold.mixins import (
@@ -19,7 +20,7 @@ from unfold.mixins import (
 )
 from unfold.overrides import FORMFIELD_OVERRIDES
 
-from unfold_extra.contrib.cms.widgets import UnfoldPageSelectWidget
+from unfold_extra.contrib.cms.widgets import UnfoldLinkWidget, UnfoldPageSelectWidget
 
 
 # unfold >=0.92 split BaseModelAdminMixin into these four mixins; keep
@@ -33,11 +34,10 @@ class UnfoldCMSPluginBase(
 ):
     """django CMS plugin base with Unfold admin form behavior and widget overrides."""
 
-    formfield_overrides = {}
+    # LinkFormField needs a MultiWidget; Unfold's JSONField textarea override would crash it.
+    formfield_overrides = {LinkField: {"widget": UnfoldLinkWidget}}
 
-    # DatasetModelAdminMixin.changeform_view() calls get_changeform_datasets(),
-    # which Unfold's own ModelAdmin provides directly (not via the mixin itself).
-    # Since CMSPluginBase stands in for Unfold's BaseModelAdmin here, replicate it.
+    # Required by DatasetModelAdminMixin; normally provided by Unfold's ModelAdmin.
     change_form_datasets = ()
 
     def get_changeform_datasets(self, request):

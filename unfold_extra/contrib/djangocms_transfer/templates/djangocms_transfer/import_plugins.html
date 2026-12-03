@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% load i18n unfold_extra_tags %}
+
+{# The view renders without Unfold's each_context, so the theme colors are missing and borders fall back to black. #}
+{% block extrahead %}{% if not colors %}{% unfold_theme_colors %}{% endif %}{% endblock %}
+
+{# The stock template extends admin/change_form.html, which in Unfold renders a submit row requiring "add"/"change" context that the transfer view does not provide. #}
+{% block content %}
+    <h1 class="mb-4 text-xl font-semibold">{% translate "Import plugins" %}</h1>
+
+    {% if form.errors %}
+        <div class="mb-4 rounded-default border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300" role="alert">
+            {% blocktranslate count counter=form.errors|length %}Please correct the error below.{% plural %}Please correct the errors below.{% endblocktranslate %}
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form action="." method="post" enctype="multipart/form-data" class="max-w-xl">
+        {% csrf_token %}
+        {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+
+        {% for field in form.visible_fields %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium">{{ field.label }}</label>
+                {{ field|unfold_file_widget }}
+                {% for error in field.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+                {% if field.help_text %}<p class="mt-1 text-xs text-font-subtle-light dark:text-font-subtle-dark">{{ field.help_text }}</p>{% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" name="import" class="bg-primary-600 cursor-pointer rounded-default px-3 py-2 text-sm font-medium text-white">
+            {% translate "Import" %}
+        </button>
+    </form>
+{% endblock content %}

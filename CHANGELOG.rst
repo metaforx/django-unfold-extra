@@ -5,6 +5,23 @@ Changelog
 All notable changes to django-unfold-extra are documented here.
 This project adheres to `Semantic Versioning <https://semver.org/>`_.
 
+0.5.10 (2026-12-03)
+===================
+
+Features:
+---------
+
+* Add ``unfold_extra.contrib.djangocms_transfer`` with an Unfold-styled template for
+  importing plugins. Add it to ``INSTALLED_APPS`` after ``djangocms_transfer``.
+
+Bug Fixes:
+----------
+
+* Fix a crash when a CMS plugin form contains a djangocms-link ``LinkField``. Unfold's
+  ``JSONField`` textarea override replaced the multi-widget that ``LinkFormField`` needs.
+  ``UnfoldCMSPluginBase`` now uses the new ``UnfoldLinkWidget``, which styles the link
+  type dropdown and text inputs.
+
 0.5.9 (2026-11-19)
 ==================
 
