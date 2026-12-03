@@ -130,3 +130,19 @@ def _versioning_admin_js_path() -> str:
 def djangocms_versioning_admin_js() -> str:
     """Static URL of the versioning admin JS shipped by the installed djangocms-versioning."""
     return static(_versioning_admin_js_path())
+
+
+@register.filter
+def unfold_file_widget(bound_field):
+    """Render a plain ``FileInput`` field with Unfold's file widget.
+
+    Views that build their own form (djangocms-transfer's import) never pass it through
+    Unfold, so the browser's native file control would show up unstyled.
+    """
+    from django import forms
+    from unfold.widgets import UnfoldAdminFileFieldWidget
+
+    widget = bound_field.field.widget
+    if type(widget) is forms.FileInput:
+        bound_field.field.widget = UnfoldAdminFileFieldWidget(attrs=dict(widget.attrs))
+    return bound_field
